@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<meta name="snug-version" content="d36bc819ab">
+<meta name="snug-version" content="157041020f">
 <meta name="theme-color" content="#EEECE7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -178,9 +178,10 @@ body.night #brand{color:#ecebf7}body.night #brand small{color:#b9b6d6}body.night
 }
 #opts.open,#view.open{max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overflow-y:auto;overscroll-behavior:contain}
 @media (max-width:470px){
-  #tools{top:calc(max(14px,env(safe-area-inset-top)) + 60px)}
-  #menu{top:calc(max(14px,env(safe-area-inset-top)) + 116px)}
+  #tools{top:max(14px,env(safe-area-inset-top))}
+  #menu{top:calc(max(14px,env(safe-area-inset-top)) + 58px)}
   #opts.open,#view.open{max-height:min(56vh,56dvh)}
+  #optsBtn .sum,#viewBtn .sum{display:none}
   #hint{display:none}
 }
 @media (prefers-reduced-motion:reduce){#hint{transition:none}}
