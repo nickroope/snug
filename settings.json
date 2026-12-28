@@ -1,10 +1,17 @@
 {
- "snug-active-layout": "corner4",
- "snug-bookshelf": "corner4",
+ "snug-active-layout": "corner2",
+ "snug-bay-corner": "seat",
+ "snug-bookshelf": "corner2",
+ "snug-console": "1",
  "snug-curtain": "closed",
- "snug-door": "open",
+ "snug-door": "shut",
+ "snug-fire-pos": "1.261",
  "snug-fire-type-v2": "stove",
  "snug-ottoman-colour": "cream",
+ "snug-shelves-fire": "full",
  "snug-sofa-fabric-bay": "stripe",
+ "snug-sofa-fabric-bay-corner": "navy",
+ "snug-sofa-fabric-corner": "navy",
+ "snug-tv-size": "65",
  "snug-wall-colour": "green"
 }
