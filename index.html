@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<meta name="snug-version" content="574ded3167">
+<meta name="snug-version" content="d36bc819ab">
 <meta name="theme-color" content="#EEECE7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -176,11 +176,11 @@ body.night #brand{color:#ecebf7}body.night #brand small{color:#b9b6d6}body.night
 @media (max-width:760px){
   #brand{display:none}
 }
+#opts.open,#view.open{max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overflow-y:auto;overscroll-behavior:contain}
 @media (max-width:470px){
   #tools{top:calc(max(14px,env(safe-area-inset-top)) + 60px)}
   #menu{top:calc(max(14px,env(safe-area-inset-top)) + 116px)}
-  #bl{display:none}
-  #menuLayouts{display:block}
+  #opts.open,#view.open{max-height:min(56vh,56dvh)}
   #hint{display:none}
 }
 @media (prefers-reduced-motion:reduce){#hint{transition:none}}
@@ -2811,7 +2811,7 @@ const walk = { pos: new THREE.Vector2(1.35, 3.05), yaw: Math.PI, pitch: -.12, ke
 const dollTarget = W(1.82, 2.1, .4);
 let dollPose = null;
 function dollDefault() {
-  const a = camera.aspect, k = a < 1 ? Math.min(1.6, 1 / Math.pow(a, .7)) : 1;
+  const a = camera.aspect, k = a < 1 ? Math.min(2.1, 1 / Math.pow(a, .85)) : 1;
   const off = new THREE.Vector3(-1.96, 5.54, 6.81).multiplyScalar(k);   // about 9 m out, 38° above the floor
   return { pos: dollTarget.clone().add(off), target: dollTarget.clone(), fov: 36 };
 }
@@ -3048,7 +3048,9 @@ setWalls(wallMode);
 // the View panel folds away like Options
 function setViewOpen(o) { $('#view').classList.toggle('open', o); $('#viewBtn').setAttribute('aria-expanded', o); try { localStorage.setItem('snug-view-open', o ? '1' : '0'); } catch (_) {} }
 $('#viewBtn').addEventListener('click', () => setViewOpen(!$('#view').classList.contains('open')));
-setViewOpen((() => { try { return localStorage.getItem('snug-view-open'); } catch (_) { return null; } })() !== '0');
+// on a phone both panels start folded away, and opening one folds the other (there isn't room for both)
+const phone = matchMedia('(max-width:760px)');
+setViewOpen((() => { try { return localStorage.getItem('snug-view-open'); } catch (_) { return null; } })() === '1' || !phone.matches && localStorage.getItem('snug-view-open') !== '0');
 $('#viewSum').textContent = '· ' + { walk: 'Walk', dollhouse: 'Dollhouse', plan: 'Plan' }[mode];
 document.querySelectorAll('#modes button').forEach(b => b.setAttribute('aria-checked', b.dataset.mode === mode));
 const menu = $('#menu');
@@ -3337,8 +3339,10 @@ choice($('#optDoor'), 'door', 'shut', 'Closed', () => setDoor(false));
   DOOR.snap = () => { doorK = doorOpen ? 1 : 0; pose(); };
 }
 function setOptsOpen(o) { $('#opts').classList.toggle('open', o); $('#optsBtn').setAttribute('aria-expanded', o); store('snug-options-open', o ? '1' : '0'); }
-$('#optsBtn').addEventListener('click', () => setOptsOpen(!$('#opts').classList.contains('open')));
-setOptsOpen(store('snug-options-open') !== '0');
+$('#optsBtn').addEventListener('click', () => { const o = !$('#opts').classList.contains('open'); setOptsOpen(o); if (o && phone.matches) setViewOpen(false); });
+$('#viewBtn').addEventListener('click', () => { if (phone.matches && $('#view').classList.contains('open')) setOptsOpen(false); });
+setOptsOpen(store('snug-options-open') === '1' || !phone.matches && store('snug-options-open') !== '0');
+if (phone.matches && $('#view').classList.contains('open')) setOptsOpen(false);
 setWallPaint(store('snug-wall-colour') || 'green');
 setDoor(store('snug-door') !== 'shut'); DOOR.snap();
 // TV size: rebuild every TV, and lift the prints hung over it if the bigger screen would reach them
